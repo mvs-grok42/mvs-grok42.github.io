@@ -23,7 +23,9 @@ jobs:
       - name: Reconstruct and stage the web build
         run: |
           cd src
-          cat encoded/binaries.tar.*.b64 | base64 -d | tar -xf -
+          # encoded/ holds a gzipped tar split into base64 chunks (empty chunks are ignored)
+          cat encoded/binaries.tar.*.b64 | base64 -d | tar -xzf -
+          rm -rf ../site/cinderdeep
           mkdir -p ../site/cinderdeep
           cp -a docs/. ../site/cinderdeep/
           touch ../site/.nojekyll ../site/cinderdeep/.nojekyll
